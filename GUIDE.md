@@ -204,7 +204,7 @@ State lives in `zytto/state` in the data folder. Models live beside it in `zytto
 `bench/published` holds the results of every version, with [a list of what got through](bench/published/leaks.md). "Asked" adds what the review window offers to hide, so it needs your yes.
 
 <!-- results -->
-Version 0.3.0b48, 2026-12-30, [measured by GitHub](https://github.com/webinadvance/zytto/actions/runs/52758066343), on invented people only.
+Version 0.3.0b50, 2026-12-30, [measured by GitHub](https://github.com/webinadvance/zytto/actions/runs/52768849655), on invented people only.
 
 **Working sessions**: 336 requests of Claude Code and agy with prompts, CSV, logs, SQL, `.env`, diffs and mails. 2,006 private values:
 
@@ -237,18 +237,18 @@ Version 0.3.0b48, 2026-12-30, [measured by GitHub](https://github.com/webinadvan
 | English, with user names | 438 | 99.5% | 99.7% |
 | **All** | 1,659 | **97.2%** | **97.8%** |
 
-**Speed** (Linux x86_64, 4 threads, no GPU): a turn waits 502 ms more, 95% of them less than 1121 ms. A new file of 10,000 characters takes 9.4 s, a request already seen 1.4 ms.
+**Speed** (Linux x86_64, 4 threads, no GPU): a turn waits 348 ms more, 95% of them less than 737 ms. A new file of 10,000 characters takes 6.1 s, a request already seen 1.2 ms.
 
-**False alarms**: 44 in 152 KB of ordinary source code. File paths are hidden on purpose and not counted.
+**False alarms**: 47 in 152 KB of ordinary source code. File paths are hidden on purpose and not counted.
 
 | Version | Sessions, by itself | Sessions, got through | Public documents, by itself | False alarms in code |
 |---|---|---|---|---|
+| 0.3.0b50 | 99.9% | 2 of 2,006 | 97.2% | 47 |
 | 0.3.0b48 | 99.9% | 2 of 2,006 | 97.2% | 44 |
 | 0.3.0b28 | 99.8% | 4 of 2,015 | 97.1% | 44 |
 | 0.3.0b27 | 99.7% | 5 of 2,015 | 97.0% | 47 |
 | 0.3.0b24 | 99.7% | 5 of 2,015 | 97.0% | 47 |
 | 0.3.0b20 | 99.6% | 6 of 2,015 | 95.7% | 47 |
-| 0.3.0b16 | 99.5% | 4 of 2,015 | 91.7% | 45 |
 
 From 0.3.0b24 on, the public documents include 100 more with user names, which are harder to find. Earlier results had only 18 user names.
 
@@ -256,16 +256,16 @@ Public documents, by kind and by part:
 
 | Kind | Values | Rizzo | GLiNER2 | Rules | All | Asked |
 |---|---|---|---|---|---|---|
-| Names | 485 | 83.7% | 85.3% | 18.7% | 95.2% | 96.2% |
-| Companies | 372 | 34.9% | 72.3% | 20.9% | 95.6% | 96.5% |
+| Names | 485 | 83.7% | 85.1% | 18.7% | 95.2% | 96.2% |
+| Companies | 372 | 34.9% | 73.3% | 20.9% | 95.6% | 96.5% |
 | Addresses | 188 | 87.7% | 90.9% | 30.8% | 98.4% | 98.4% |
 | Phones and emails | 251 | 97.2% | 33.0% | 80.4% | 100% | 100% |
 | Birth dates | 39 | 0.0% | 100% | 41.0% | 100% | 100% |
 | Bank data | 59 | 81.3% | 96.6% | 18.6% | 100% | 100% |
-| User names | 161 | 34.7% | 30.4% | 38.5% | 99.3% | 100% |
+| User names | 161 | 34.7% | 31.0% | 38.5% | 99.3% | 100% |
 | Documents | 25 | 76.0% | 68.0% | 56.0% | 96.0% | 96.0% |
-| Passwords and keys | 79 | 6.3% | 81.0% | 59.4% | 98.7% | 98.7% |
-| **Total** | 1659 | 64.6% | 70.1% | 34.9% | 97.2% | 97.8% |
+| Passwords and keys | 79 | 6.3% | 78.4% | 59.4% | 98.7% | 98.7% |
+| **Total** | 1659 | 64.6% | 70.2% | 34.9% | 97.2% | 97.8% |
 
 Working sessions, by what was sent, the worst first:
 
