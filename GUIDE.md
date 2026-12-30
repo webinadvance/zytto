@@ -204,7 +204,7 @@ State lives in `zytto/state` in the data folder. Models live beside it in `zytto
 `bench/published` holds the results of every version, with [a list of what got through](bench/published/leaks.md). "Asked" adds what the review window offers to hide, so it needs your yes.
 
 <!-- results -->
-Version 0.3.0b50, 2026-12-30, [measured by GitHub](https://github.com/webinadvance/zytto/actions/runs/52768849655), on invented people only.
+Version 0.3.0b52, 2026-12-30, [measured by GitHub](https://github.com/webinadvance/zytto/actions/runs/52822831000), on invented people only.
 
 **Working sessions**: 336 requests of Claude Code and agy with prompts, CSV, logs, SQL, `.env`, diffs and mails. 2,006 private values:
 
@@ -237,18 +237,18 @@ Version 0.3.0b50, 2026-12-30, [measured by GitHub](https://github.com/webinadvan
 | English, with user names | 438 | 99.5% | 99.7% |
 | **All** | 1,659 | **97.2%** | **97.8%** |
 
-**Speed** (Linux x86_64, 4 threads, no GPU): a turn waits 348 ms more, 95% of them less than 737 ms. A new file of 10,000 characters takes 6.1 s, a request already seen 1.2 ms.
+**Speed** (Linux x86_64, 4 threads, no GPU): a turn waits 386 ms more, 95% of them less than 795 ms. A new file of 10,000 characters takes 6.5 s, a request already seen 1.3 ms.
 
 **False alarms**: 47 in 152 KB of ordinary source code. File paths are hidden on purpose and not counted.
 
 | Version | Sessions, by itself | Sessions, got through | Public documents, by itself | False alarms in code |
 |---|---|---|---|---|
+| 0.3.0b52 | 99.9% | 2 of 2,006 | 97.2% | 47 |
 | 0.3.0b50 | 99.9% | 2 of 2,006 | 97.2% | 47 |
 | 0.3.0b48 | 99.9% | 2 of 2,006 | 97.2% | 44 |
 | 0.3.0b28 | 99.8% | 4 of 2,015 | 97.1% | 44 |
 | 0.3.0b27 | 99.7% | 5 of 2,015 | 97.0% | 47 |
 | 0.3.0b24 | 99.7% | 5 of 2,015 | 97.0% | 47 |
-| 0.3.0b20 | 99.6% | 6 of 2,015 | 95.7% | 47 |
 
 From 0.3.0b24 on, the public documents include 100 more with user names, which are harder to find. Earlier results had only 18 user names.
 
