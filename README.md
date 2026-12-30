@@ -69,15 +69,15 @@ Nobody types these numbers. For every release, [GitHub's own computers](https://
 <!-- code results -->
 | Hidden by itself | Code | Documents (AI) | Max |
 |---|---|---|---|
-| Private data in project files: SQL, .env, JSON, CSV, YAML, logs, diffs | 99.7% | 99.8% | 100.0% |
-| Names of clients in source code | 94.4% | 33.3% | 96.2% |
-| The same if the name is an ordinary word, such as Bluebird | 25.4% | 28.7% | 57.2% |
-| Private data in documents | 86.0% | 97.6% | 99.3% |
-| Dates in documents. Code: only if ticked in `zytto config` | 88.5% | 0.7% | 89.9% |
-| Harmless words of code hidden by mistake | 1.8% | 4.1% | 5.6% |
-| Time for a new file of 10,000 characters | 0.04 s | 4.69 s | 4.91 s |
+| Private data in project files: SQL, .env, JSON, CSV, YAML, logs, diffs | 99.4% | 100% | 100% |
+| Names of clients in source code | 94.3% | 33.3% | 96.1% |
+| The same if the name is an ordinary word, such as Bluebird | 25.3% | 28.7% | 57.1% |
+| Private data in documents | 86.0% | 97.5% | 99.2% |
+| Dates in documents. Code: only if ticked in `zytto config` | 88.4% | 0.7% | 89.9% |
+| Harmless words of code hidden by mistake | 1.7% | 4.1% | 5.5% |
+| Time for a new file of 10,000 characters | 0.08 s | 11.09 s | 10.43 s |
 
-Not measured by GitHub yet: these are from our own computer. The first run after this release replaces them.
+Version 0.3.0b48, 2026-12-30, [measured by GitHub](https://github.com/webinadvance/zytto/actions/runs/52758066343). Times on Linux x86_64, 4 threads, no GPU.
 <!-- /code results -->
 
 **A client whose name is an ordinary word? Add it with `zytto hide`, and every mode hides it from then on.**
@@ -86,12 +86,12 @@ Not measured by GitHub yet: these are from our own computer. The first run after
 <summary><b>Documents mode in detail</b>: by kind of data, speed and false alarms</summary>
 
 <!-- results -->
-Version 0.3.0b28, 2026-12-27, invented people only.
+Version 0.3.0b48, 2026-12-30, [measured by GitHub](https://github.com/webinadvance/zytto/actions/runs/52758066343), on invented people only.
 
 | Tested on | Private values | Hidden by itself | Hidden, or it asks you |
 |---|---|---|---|
-| 400 public documents written by others | 1,659 | **97.1%** | 97.7% |
-| 336 requests of our own test sessions | 2,015 | **99.8%** | 99.8% |
+| 400 public documents written by others | 1,659 | **97.2%** | 97.8% |
+| 336 requests of our own test sessions | 2,006 | **99.9%** | 99.9% |
 
 **By kind of data**, in the public documents:
 
@@ -103,17 +103,17 @@ Version 0.3.0b28, 2026-12-27, invented people only.
 | Phones and emails | 251 | `████████████████████` | 100% |
 | Birth dates | 39 | `████████████████████` | 100% |
 | Bank data | 59 | `████████████████████` | 100% |
-| User names | 161 | `███████████████████░` | 98.1% |
+| User names | 161 | `███████████████████░` | 99.3% |
 | Documents | 25 | `███████████████████░` | 96.0% |
 | Passwords and keys | 79 | `███████████████████░` | 98.7% |
 
-**Speed**, Linux x86_64, 24 threads, no GPU:
+**Speed**, Linux x86_64, 4 threads, no GPU:
 
 | What | Extra time |
 |---|---|
-| A usual turn | 0.2 s |
-| A slow turn (1 in 20 takes longer) | 0.5 s |
-| A new file of 10,000 characters | 3.7 s |
+| A usual turn | 0.5 s |
+| A slow turn (1 in 20 takes longer) | 1.1 s |
+| A new file of 10,000 characters | 9.4 s |
 | Something it has seen before | 0.001 s |
 
 **False alarms**: 44 in 152 KB of source code.

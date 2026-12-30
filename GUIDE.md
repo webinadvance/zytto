@@ -204,27 +204,28 @@ State lives in `zytto/state` in the data folder. Models live beside it in `zytto
 `bench/published` holds the results of every version, with [a list of what got through](bench/published/leaks.md). "Asked" adds what the review window offers to hide, so it needs your yes.
 
 <!-- results -->
-Version 0.3.0b28, 2026-12-27, on invented people only.
+Version 0.3.0b48, 2026-12-30, [measured by GitHub](https://github.com/webinadvance/zytto/actions/runs/52758066343), on invented people only.
 
-**Working sessions**: 336 requests of Claude Code and agy with prompts, CSV, logs, SQL, `.env`, diffs and mails. 2,015 private values:
+**Working sessions**: 336 requests of Claude Code and agy with prompts, CSV, logs, SQL, `.env`, diffs and mails. 2,006 private values:
 
 | Kind | Values | By itself | Asked | Got through |
 |---|---|---|---|---|
-| Companies | 145 | 98.6% | 98.6% | 2 |
-| Addresses | 163 | 98.7% | 98.7% | 2 |
-| Names | 685 | 100% | 100% | 0 |
-| Cards | 46 | 100% | 100% | 0 |
-| Phones | 200 | 100% | 100% | 0 |
-| Passwords and keys | 178 | 100% | 100% | 0 |
-| User names | 87 | 100% | 100% | 0 |
-| Emails | 234 | 100% | 100% | 0 |
-| Birth dates | 83 | 100% | 100% | 0 |
-| Other ID numbers | 33 | 100% | 100% | 0 |
-| VAT numbers | 48 | 100% | 100% | 0 |
-| IBANs | 90 | 100% | 100% | 0 |
-| Italian tax codes | 16 | 100% | 100% | 0 |
-| IP addresses | 7 | 100% | 100% | 0 |
-| **All** | **2,015** | **99.8%** | **99.8%** | **4** |
+| Companies | 144 | 99.3% | 99.3% | 1 |
+| Addresses | 153 | 99.3% | 99.3% | 1 |
+| Names | 669 | 100% | 100% | 0 |
+| Emails | 244 | 100% | 100% | 0 |
+| Phones | 221 | 100% | 100% | 0 |
+| Birth dates | 76 | 100% | 100% | 0 |
+| Other ID numbers | 37 | 100% | 100% | 0 |
+| Cards | 51 | 100% | 100% | 0 |
+| Passwords and keys | 128 | 100% | 100% | 0 |
+| User names | 100 | 100% | 100% | 0 |
+| IBANs | 93 | 100% | 100% | 0 |
+| Italian tax codes | 12 | 100% | 100% | 0 |
+| VAT numbers | 55 | 100% | 100% | 0 |
+| Links to private sites | 21 | 100% | 100% | 0 |
+| IP addresses | 2 | 100% | 100% | 0 |
+| **All** | **2,006** | **99.9%** | **99.9%** | **2** |
 
 **Documents written by others**: 400 from public test sets. This is the better guide to what your own documents would give.
 
@@ -233,21 +234,21 @@ Version 0.3.0b28, 2026-12-27, on invented people only.
 | Italian, finance | 430 | 92.7% | 94.6% |
 | English, finance | 409 | 97.5% | 97.5% |
 | English, mixed | 382 | 99.4% | 99.4% |
-| English, with user names | 438 | 99.0% | 99.3% |
-| **All** | 1,659 | **97.1%** | **97.7%** |
+| English, with user names | 438 | 99.5% | 99.7% |
+| **All** | 1,659 | **97.2%** | **97.8%** |
 
-**Speed** (Linux x86_64, 24 threads, no GPU): a turn waits 196 ms more, 95% of them less than 525 ms. A new file of 10,000 characters takes 3.7 s, a request already seen 1.2 ms.
+**Speed** (Linux x86_64, 4 threads, no GPU): a turn waits 502 ms more, 95% of them less than 1121 ms. A new file of 10,000 characters takes 9.4 s, a request already seen 1.4 ms.
 
 **False alarms**: 44 in 152 KB of ordinary source code. File paths are hidden on purpose and not counted.
 
 | Version | Sessions, by itself | Sessions, got through | Public documents, by itself | False alarms in code |
 |---|---|---|---|---|
+| 0.3.0b48 | 99.9% | 2 of 2,006 | 97.2% | 44 |
 | 0.3.0b28 | 99.8% | 4 of 2,015 | 97.1% | 44 |
 | 0.3.0b27 | 99.7% | 5 of 2,015 | 97.0% | 47 |
 | 0.3.0b24 | 99.7% | 5 of 2,015 | 97.0% | 47 |
 | 0.3.0b20 | 99.6% | 6 of 2,015 | 95.7% | 47 |
 | 0.3.0b16 | 99.5% | 4 of 2,015 | 91.7% | 45 |
-| 0.3.0b8 | 99.7% | 4 of 2,113 | 91.4% | 43 |
 
 From 0.3.0b24 on, the public documents include 100 more with user names, which are harder to find. Earlier results had only 18 user names.
 
@@ -261,37 +262,38 @@ Public documents, by kind and by part:
 | Phones and emails | 251 | 97.2% | 33.0% | 80.4% | 100% | 100% |
 | Birth dates | 39 | 0.0% | 100% | 41.0% | 100% | 100% |
 | Bank data | 59 | 81.3% | 96.6% | 18.6% | 100% | 100% |
-| User names | 161 | 34.7% | 30.4% | 38.5% | 98.1% | 98.7% |
+| User names | 161 | 34.7% | 30.4% | 38.5% | 99.3% | 100% |
 | Documents | 25 | 76.0% | 68.0% | 56.0% | 96.0% | 96.0% |
 | Passwords and keys | 79 | 6.3% | 81.0% | 59.4% | 98.7% | 98.7% |
-| **Total** | 1659 | 64.6% | 70.1% | 34.9% | 97.1% | 97.7% |
+| **Total** | 1659 | 64.6% | 70.1% | 34.9% | 97.2% | 97.8% |
 
 Working sessions, by what was sent, the worst first:
 
 | Sent | Values | By itself | Asked | Got through |
 |---|---|---|---|---|
-| `invoice` | 77 | 97.4% | 97.4% | 2 |
-| `git_diff` | 72 | 98.6% | 98.6% | 1 |
-| `chat_en` | 207 | 99.5% | 99.5% | 1 |
-| `chat_it` | 201 | 100% | 100% | 0 |
+| `invoice` | 84 | 97.6% | 97.6% | 2 |
+| `chat_it` | 231 | 100% | 100% | 0 |
+| `escaped_json` | 126 | 100% | 100% | 0 |
+| `medical` | 36 | 100% | 100% | 0 |
 | `ticket` | 78 | 100% | 100% | 0 |
-| `file_list` | 72 | 100% | 100% | 0 |
-| `escaped_json` | 99 | 100% | 100% | 0 |
-| `yaml_config` | 36 | 100% | 100% | 0 |
-| `medical` | 66 | 100% | 100% | 0 |
-| `csv_file` | 308 | 100% | 100% | 0 |
-| `env_file` | 112 | 100% | 100% | 0 |
-| `code_fixture` | 64 | 100% | 100% | 0 |
-| `meeting_notes` | 100 | 100% | 100% | 0 |
-| `json_api` | 90 | 100% | 100% | 0 |
-| `traceback` | 35 | 100% | 100% | 0 |
-| `app_log` | 49 | 100% | 100% | 0 |
-| `psql_table` | 32 | 100% | 100% | 0 |
+| `meeting_notes` | 20 | 100% | 100% | 0 |
+| `chat_en` | 202 | 100% | 100% | 0 |
+| `yaml_config` | 48 | 100% | 100% | 0 |
+| `traceback` | 45 | 100% | 100% | 0 |
+| `file_list` | 88 | 100% | 100% | 0 |
+| `git_diff` | 56 | 100% | 100% | 0 |
+| `json_api` | 81 | 100% | 100% | 0 |
+| `newsletter` | 49 | 100% | 100% | 0 |
+| `env_file` | 49 | 100% | 100% | 0 |
 | `mail_thread` | 98 | 100% | 100% | 0 |
-| `grep_output` | 44 | 100% | 100% | 0 |
-| `whatsapp` | 40 | 100% | 100% | 0 |
+| `csv_file` | 280 | 100% | 100% | 0 |
+| `html_page` | 45 | 100% | 100% | 0 |
+| `whatsapp` | 56 | 100% | 100% | 0 |
+| `psql_table` | 64 | 100% | 100% | 0 |
+| `grep_output` | 88 | 100% | 100% | 0 |
 | `sql_dump` | 120 | 100% | 100% | 0 |
-| `html_page` | 15 | 100% | 100% | 0 |
+| `app_log` | 14 | 100% | 100% | 0 |
+| `code_fixture` | 48 | 100% | 100% | 0 |
 <!-- /results -->
 
 Rizzo and GLiNER2 are the two models, each alone. "All" is everything together without questions. "Asked" adds the values that the review window offers to hide, as if you accepted all of them.
