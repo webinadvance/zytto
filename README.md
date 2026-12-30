@@ -62,20 +62,20 @@ A mode is **how** Zytto hides your data, not a kind of file. You can use any mod
 <tr><td><b>Best for</b></td><td align="center">Mails, contracts, customer data</td><td align="center">Source code and logs</td><td align="center">When privacy matters more than speed</td></tr>
 <tr><td><b>How it works</b></td><td align="center">AI models on your computer find names, companies and addresses. Asks you when in doubt</td><td align="center">No AI, almost no wait. Hides every word it doesn't know</td><td align="center">Both together, with all dates and places. The AI understands a little less</td></tr>
 <tr><th colspan="4" align="left"><b>How much this mode hides</b></th></tr>
-<tr><td><b>Documents and mails</b></td><td align="center">🟢 97.5%</td><td align="center">🟡 86.0%</td><td align="center">🟢 99.1%</td></tr>
+<tr><td><b>Documents and mails</b></td><td align="center">🟢 97.3%</td><td align="center">🟡 86.0%</td><td align="center">🟢 99.1%</td></tr>
 <tr><td><b>Project files: SQL, .env, JSON, logs</b></td><td align="center">🟢 100%</td><td align="center">🟢 99.4%</td><td align="center">🟢 100%</td></tr>
-<tr><td><b>Client names in source code</b></td><td align="center">🔴 32.1%</td><td align="center">🟡 94.3%</td><td align="center">🟢 96.1%</td></tr>
-<tr><td><b>Client names like normal words: Bluebird</b></td><td align="center">🔴 29.2%</td><td align="center">🔴 25.3%</td><td align="center">🔴 56.6%</td></tr>
+<tr><td><b>Client names in source code</b></td><td align="center">🔴 31.8%</td><td align="center">🟡 94.3%</td><td align="center">🟢 96.1%</td></tr>
+<tr><td><b>Client names like normal words: Bluebird</b></td><td align="center">🔴 28.7%</td><td align="center">🔴 25.3%</td><td align="center">🔴 56.6%</td></tr>
 <tr><td><b>Dates in documents</b></td><td align="center">🔴 0.7%</td><td align="center">🟡 88.4%</td><td align="center">🟡 89.9%</td></tr>
 <tr><th colspan="4" align="left"><b>What this mode costs</b></th></tr>
-<tr><td><b>Harmless code words hidden by mistake</b></td><td align="center">4.0%</td><td align="center">1.7%</td><td align="center">5.4%</td></tr>
-<tr><td><b>Wait for 10,000 new characters</b></td><td align="center">7 s</td><td align="center">0.1 s</td><td align="center">7 s</td></tr>
+<tr><td><b>Harmless code words hidden by mistake</b></td><td align="center">4.0%</td><td align="center">1.7%</td><td align="center">5.5%</td></tr>
+<tr><td><b>Wait for 10,000 new characters</b></td><td align="center">15 s</td><td align="center">0.1 s</td><td align="center">16 s</td></tr>
 </table>
 
 🟢 95% or more · 🟡 80 to 95% · 🔴 less than 80%: choose another mode, or add the name with `zytto hide`
 
 <sub>Code hides dates only if you tick them in `zytto config`.</sub><br>
-<sub>Version 0.3.0b52, 2026-12-30, [measured by GitHub](https://github.com/webinadvance/zytto/actions/runs/52822831000). Times on Linux x86_64, 4 threads, no GPU.</sub>
+<sub>Version 0.3.0b53, 2026-12-30, [measured by GitHub](https://github.com/webinadvance/zytto/actions/runs/52851750935). Times on Linux x86_64, 4 threads, no GPU.</sub>
 <!-- /code results -->
 
 > [!WARNING]
@@ -89,7 +89,7 @@ Nobody types the numbers above. After every release, [GitHub](https://github.com
 <summary><b>Documents mode in detail</b>: by kind of data, speed and false alarms</summary>
 
 <!-- results -->
-Version 0.3.0b52, 2026-12-30, [measured by GitHub](https://github.com/webinadvance/zytto/actions/runs/52822831000), on invented people only.
+Version 0.3.0b53, 2026-12-30, [measured by GitHub](https://github.com/webinadvance/zytto/actions/runs/52851750935), on invented people only.
 
 | Tested on | Private values | Hidden by itself | Hidden, or it asks you |
 |---|---|---|---|
@@ -114,12 +114,12 @@ Version 0.3.0b52, 2026-12-30, [measured by GitHub](https://github.com/webinadvan
 
 | What | Extra time |
 |---|---|
-| A usual turn | 0.4 s |
-| A slow turn (1 in 20 takes longer) | 0.8 s |
-| A new file of 10,000 characters | 6.5 s |
+| A usual turn | 0.3 s |
+| A slow turn (1 in 20 takes longer) | 0.7 s |
+| A new file of 10,000 characters | 5.7 s |
 | Something it has seen before | 0.001 s |
 
-**False alarms**: 47 in 152 KB of source code.
+**False alarms**: 44 in 152 KB of source code.
 
 [All results, and how to repeat them](https://github.com/webinadvance/zytto/blob/main/GUIDE.md#how-much-it-catches)
 <!-- /results -->
