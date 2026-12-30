@@ -76,3 +76,8 @@ pattern = ['(?i:(?<![a-z0-9]){document}(?=number|no\b|[^a-z]))',
            '([A-Za-z0-9](?:(?:-|(?<![A-Za-z0-9]{7}) (?=\d)|(?<=\d\d \d\d) (?=[A-Za-z](?![A-Za-z0-9]))|(?<=[A-Za-z]{2} \d{5}) (?=[A-Za-z]{2}(?![A-Za-z0-9])))?[A-Za-z0-9]){5,19})(?![\w-])']
 group = 1
 needs = '(?:\d\D*){5}'
+
+[[rule]]  # Danish CPR number, only with its own label: "CPR" alone is also resuscitation in English
+label = "PASSPORT"
+pattern = '(?i:(?<![a-z0-9])cpr[ _-]?(?:nummer|nr\.?|no\.?)[ \t]{0,3}[:=]?[ \t]{0,3})(\d{6}-?\d{4})(?![\w-])'
+group = 1

@@ -107,6 +107,12 @@ class Tests(unittest.TestCase):
             self.assertRegex(sent, r"^cliente ID_[0-9a-f]{8} confirmado\.$")
             self.assertEqual(engine.restore(sent), text)
 
+    def test_danish_cpr_number_is_hidden_by_its_label(self):
+        for text in ("CPR-nummer: 010190-1234", "cpr nummer 010190-1234 gyldig"):
+            self.assertEqual(values(text), {("PASSPORT", "010190-1234")}, text)
+        for text in ("CPR-kurset starter 12-03-2026 kl. 10", "cpr course starts 2026-03-12", "CPR training 010190-1234 was given to the patient"):
+            self.assertEqual(values(text), set(), text)
+
     def test_dni_in_a_csv_line_is_hidden(self):
         self.assertEqual(values("1,12345678Z,Mario"), {("PASSPORT", "12345678Z")})
 
