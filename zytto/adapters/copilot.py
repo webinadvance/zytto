@@ -15,6 +15,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from . import Adapter, Route, off
+from .. import system
 from ..formats import MCP_NOTE, SHELL_NOTE, Notes, Tools
 from ..formats.responses import Responses
 
@@ -74,14 +75,10 @@ def _recent(binary: str) -> None:
 
 def _policy() -> str | None:
     """The user's or the company's own settings, which could name a proxy, a provider or an exporter of their own.
-    Only the default folder is looked at, because a custom COPILOT_HOME is refused."""
+    Only the default folder is looked at, because a custom COPILOT_HOME is refused. Unreadable is refused too, like system.policy does."""
     for name in ("settings.json", "managed-settings.json"):
         path = Path.home() / ".copilot" / name
-        try:
-            text = path.read_text(encoding="utf-8", errors="replace")
-        except OSError:
-            continue
-        if re.search(r"(?i)proxy|provider|base_url|otel|telemetry", text):
+        if re.search(r"(?i)proxy|provider|base_url|otel|telemetry", system.policy(path) or ""):
             return str(path)
     return None
 
@@ -136,7 +133,7 @@ class Copilot(Adapter):
         for arg in args:
             if arg.startswith("-"):  # no "--" break: the help of 1.0.129 knows no separator, so every word stays in sight
                 flag = arg.partition("=")[0]
-                if before not in WITH_VALUE and before not in WITH_VALUES:
+                if before not in WITH_VALUE:  # a list flag never eats the next flag: --allow-tool view --yolo is still --yolo
                     if flag in FORBIDDEN or flag == "--sync-session" and arg != "--sync-session=off":
                         raise SystemExit(f"[zytto] {flag} cannot be used in an anonymized session")
                 before = arg
