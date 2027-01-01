@@ -72,7 +72,7 @@ The word lists of the experiment `--zytto-code` are in [zytto/code](zytto/code/R
 - **Changes to masking** need a test for both directions: what is sent out, and what is restored on the computer. Also run `uv run python -m bench.requests`, and `uv run --group bench python -m bench.report --print`. The published results are not yours to change: GitHub measures them for every release.
 - **Changes to streaming** need tests with split and repeated chunks.
 - Tests must not need a paid account or a real provider.
-- Claude Code, Antigravity CLI and Codex CLI must mask, ask and restore in the same way. `tests/test_connectors.py` checks this.
+- Claude Code, Antigravity CLI, Codex CLI and Copilot CLI must mask, ask and restore in the same way. `tests/test_connectors.py` checks this.
 - Update the README or the guide if what the user sees changes.
 
 The PDF and image examples are made by `bench/make_pdfs.py`. Change the script, not the files.
