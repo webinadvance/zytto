@@ -23,16 +23,18 @@ class ClientTests(unittest.TestCase):
                 with mock.patch.object(copilot, "_policy", return_value=None):
                     ADAPTER.check(args, {}, set())
         for env in ({"COPILOT_PROVIDER_BASE_URL": "https://x.test"}, {"COPILOT_PROVIDERS_CONFIG": "c"}, {"COPILOT_MODEL": "m"},
-                    {"COPILOT_OFFLINE": "true"}, {"COPILOT_HOME": "h"}, {"COPILOT_ALLOW_ALL": "1"}):
+                    {"COPILOT_OFFLINE": "true"}, {"COPILOT_HOME": "h"}, {"COPILOT_ALLOW_ALL": "1"},
+                    {"copilot_Providers_Config": "c"}, {"Copilot_home": "h"}):  # Windows spells its variables however it likes
             with self.subTest(env=env), mock.patch.object(copilot, "_policy", return_value=None), self.assertRaises(SystemExit):
                 ADAPTER.check([], dict(env), set())
 
     def test_tokens_and_telemetry_never_reach_the_session(self):
         env = {"GITHUB_TOKEN": "g", "GH_TOKEN": "h", "GH_HOST": "x", "OTEL_EXPORTER_OTLP_ENDPOINT": "https://x.test", "COPILOT_OTEL_LOGS": "1",
-               "GITHUB_COPILOT_PROMPT_MODE_EXTENSIONS": "1", "PATH": "keep"}
+               "GITHUB_COPILOT_PROMPT_MODE_EXTENSIONS": "1", "Github_Token": "w", "copilot_home_bad": "k", "PATH": "keep"}
         with mock.patch.object(copilot, "_policy", return_value=None):
             ADAPTER.check([], env, set())
-        self.assertEqual(env, {"PATH": "keep"}, "check() gets the dict the CLI later merges, so deleting here deletes for the session")
+        self.assertEqual(env, {"copilot_home_bad": "k", "PATH": "keep"}, "check() gets the dict the CLI later merges, so deleting here deletes for the session")
+        # copilot_home_bad is not the own variable: the name differs, not just the capitals — that one belongs to the user
 
     def test_how_it_starts(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(copilot, "_policy", return_value=None), \
@@ -68,3 +70,5 @@ class ClientTests(unittest.TestCase):
                     self.assertEqual(headers, {name: "Bearer real", "accept": "*/*"})  # replaced, not added: a second one would ride along
                 finally:
                     ADAPTER.key = ""
+        ADAPTER.address(route, headers := {"authorization": "Bearer ***"})  # without a key of the user even the stand-in stays home
+        self.assertEqual(headers, {})

@@ -6,7 +6,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from bench.code import built_in
-from bench.through import agy_request, anonymize_request, codex_request
+from bench.through import agy_request, anonymize_request, codex_request, copilot_request
 from zytto.collect import Collector
 from zytto import WINDOWS, adapters, formats, restore
 from zytto.adapters import agy, codex, copilot
@@ -84,7 +84,7 @@ def through_copilot(text, place, engine):
     call = {"type": "function_call", "name": "powershell", "call_id": "c1", "arguments": json.dumps({"command": text if place == "tool call" else "x"})}
     result = {"type": "function_call_output", "call_id": "c1", "output": text if place == "tool result" else "ok"}
     body = {"model": "masked-model", "instructions": text if place == "system" else "Be brief", "input": [prompt, *([call, result] if place in ("tool call", "tool result") else [])], "tools": [tool]}
-    copilot.ADAPTER.format.anonymize(body, engine)
+    copilot_request(body, engine)
     return {"prompt": prompt["content"][0]["text"], "system": body["instructions"], "tool description": tool["description"],
             "tool call": json.loads(call["arguments"])["command"], "tool result": result["output"]}[place]
 

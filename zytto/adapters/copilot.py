@@ -25,9 +25,11 @@ NOTE = ("Some names, contacts, IDs and secrets in this conversation are replaced
         "view, create, edit, grep, glob and the powershell tools receive the real values, but powershell commands never receive secrets, and commands that use the network "
         "receive no real value; every other tool receives nothing real. " + MCP_NOTE + "In shell searches treat a placeholder as fixed text (grep -F, rg -F), never as part of a regular expression. "
         "Never run another cloud AI tool (codex, agy, gemini, claude...) in this session: it would read the real files." + SHELL_NOTE)
-# The names a live 1.0.129 session showed. ask_user, skill, lsp, sql, session_store_sql, read_agent, write_agent, list_agents, manage_schedule,
+# The names a live 1.0.129 session on Windows showed. ask_user, skill, lsp, sql, session_store_sql, read_agent, write_agent, list_agents, manage_schedule,
 # run_dynamic_workflow, dynamic_workflows_manage, fetch_copilot_cli_documentation and computer-use-exec_js stay out on purpose: an unnamed
 # tool gets no real values, and what those do nobody has followed to the end yet.
+# On Linux and macOS the shell tool is surely not called powershell; nobody has named it from a live session there yet, so it stays unnamed:
+# a missing name costs real values in one tool, a wrong name would hand them to the wrong kind of program.
 TOOLS = {"powershell": "PowerShell", "read_powershell": "PowerShell", "stop_powershell": "PowerShell", "list_powershell": "PowerShell",
          "view": "Read", "create": "Write", "edit": "Edit", "grep": "Grep", "glob": "Glob", "task": "Task"}
 
@@ -42,7 +44,7 @@ DENIED = {"COPILOT_ALLOW_ALL": "it may trust a whole folder and run its hooks wi
 # check() gets the very dict the CLI later merges into the environment of the client, so deleting here deletes
 # for the session: GitHub identities, telemetry switches and other addresses must not reach the client.
 # COPILOT_DISABLE_LOGIN_SHELL_ENV stops the login shell from bringing the tokens back into shell commands.
-SCRUB = frozenset({"GITHUB_TOKEN", "COPILOT_GITHUB_TOKEN", "GH_HOST", "COPILOT_GH_HOST", "OSC7577_TOKEN", "OLLAMA_HOST", "COPILOT_AUTO_TIER",
+SCRUB = frozenset({"GITHUB_TOKEN", "COPILOT_GITHUB_TOKEN", "COPILOT_GH_HOST", "OSC7577_TOKEN", "OLLAMA_HOST", "COPILOT_AUTO_TIER",  # the GH_ prefix below takes GH_HOST and the rest of that family
                    "COPILOT_ENABLE_HTTP2",  # 1.0.57: HTTP/2 is opt-in, the proxy speaks HTTP/1.1
                    "COPILOT_WEB_FETCH_ALLOW_LOCALHOST", "COPILOT_SKILLS_DIRS", "COPILOT_CUSTOM_INSTRUCTIONS_DIRS",
                    "COPILOT_PAC_EVALUATION_TIMEOUT_MS", "COPILOT_PROXY_KERBEROS", "COPILOT_CLI_VERSION", UPSTREAM, MODEL, KEY})
@@ -109,23 +111,26 @@ class Copilot(Adapter):
     # naming one here would mark the prompts of the user themselves as written by the model. Every request is
     # treated as one of the user, also those of the task subagents: their text is restored nothing more than here.
     # question stays empty: the CLI takes a prompt with -p and not from stdin, so zytto check cannot ask it yet.
+    # waiting stays empty too: no timeout variable of this CLI has been seen in its help, so nothing has been lengthened for the review window.
 
     def __init__(self):
         self.key = ""  # what address() puts into the authorization header, never further than this process
 
     def check(self, args, env, options):
-        if provider := next((k for k in env if k.startswith("COPILOT_PROVIDER_")), None):
+        # Windows names the variables without respect for capitals, and the CLI reads them the same way, so zytto compares them uppercased.
+        upper = {name.upper(): name for name in env}
+        if provider := next((name for name in upper if name.startswith("COPILOT_PROVIDER_")), None):
             # The whole family, also COPILOT_PROVIDER_GHES_HOST, which the help leaves out and the changelog knows.
-            raise SystemExit(f"[zytto] {provider} is set: the provider of this session is named by zytto, not by the environment")
-        if own := next((v for v in OWN if env.get(v)), None):
-            raise SystemExit(f"[zytto] {own} is set: zytto hands it to the session itself")
-        if env.get("COPILOT_HOME"):
+            raise SystemExit(f"[zytto] {upper[provider]} is set: the provider of this session is named by zytto, not by the environment")
+        if own := next((v for v in OWN if v in upper), None):
+            raise SystemExit(f"[zytto] {upper[own]} is set: zytto hands it to the session itself")
+        if "COPILOT_HOME" in upper:
             raise SystemExit("[zytto] COPILOT_HOME is set: zytto reads the settings of the default ~/.copilot, so it cannot promise anything about another folder")
         for name, why in DENIED.items():
-            if not off(env.get(name)):
-                raise SystemExit(f"[zytto] {name} is set: {why}. Unset it for an anonymized session")
+            if name in upper and not off(env[upper[name]]):
+                raise SystemExit(f"[zytto] {upper[name]} is set: {why}. Unset it for an anonymized session")
         for name in list(env):
-            if name in SCRUB or name.startswith(SCRUB_BEFORE):
+            if name.upper() in SCRUB or name.upper().startswith(SCRUB_BEFORE):
                 del env[name]
         if where := _policy():
             raise SystemExit(f"[zytto] {where} could decide where data goes and would override the anonymizer")
@@ -175,10 +180,14 @@ class Copilot(Adapter):
         return None
 
     def address(self, route, headers):
+        names = [k for k in headers if k.lower() == "authorization"]
         if self.key:  # the real key stands in no file and reaches no wire but this one request
-            for name in [k for k in headers if k.lower() == "authorization"] or ["Authorization"]:
+            for name in names or ["Authorization"]:
                 # the proxy copies the client's header names as they came, so replace the one that is there instead of adding a second
                 headers[name] = f"Bearer {self.key}"
+        else:  # without a key of the user, the stand-in from the file must not ride on to their endpoint either
+            for name in names:
+                del headers[name]
         return route.url
 
 
