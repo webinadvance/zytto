@@ -1,4 +1,4 @@
-"""Claude Code, Antigravity CLI and Codex CLI must get the same anonymizer. Only the message format may differ."""
+"""Every client must get the same anonymizer. Only the message format may differ."""
 import json
 import re
 import unittest
@@ -6,10 +6,10 @@ from dataclasses import replace
 from pathlib import Path
 
 from bench.code import built_in
-from bench.through import agy_request, anonymize_request, codex_request
+from bench.through import agy_request, anonymize_request, codex_request, copilot_request
 from zytto.collect import Collector
 from zytto import WINDOWS, adapters, formats, restore
-from zytto.adapters import agy, codex
+from zytto.adapters import agy, codex, copilot
 from zytto.check import ResidualData
 from zytto.engine import Engine
 from zytto.policy import PLACEHOLDER
@@ -78,13 +78,24 @@ def through_codex(text, place, engine):
             "tool call": json.loads(call["arguments"])["content"], "tool result": result["output"]}[place]
 
 
+def through_copilot(text, place, engine):
+    prompt = {"type": "message", "role": "user", "content": [{"type": "input_text", "text": text if place == "prompt" else "hello"}]}
+    tool = {"type": "function", "name": "powershell", "description": text if place == "tool description" else "Runs", "parameters": {"type": "object"}}
+    call = {"type": "function_call", "name": "powershell", "call_id": "c1", "arguments": json.dumps({"command": text if place == "tool call" else "x"})}
+    result = {"type": "function_call_output", "call_id": "c1", "output": text if place == "tool result" else "ok"}
+    body = {"model": "masked-model", "instructions": text if place == "system" else "Be brief", "input": [prompt, *([call, result] if place in ("tool call", "tool result") else [])], "tools": [tool]}
+    copilot_request(body, engine)
+    return {"prompt": prompt["content"][0]["text"], "system": body["instructions"], "tool description": tool["description"],
+            "tool call": json.loads(call["arguments"])["command"], "tool result": result["output"]}[place]
+
+
 def code_engine():
     engine = Engine([], b"k" * 32)
     engine.code = built_in()
     return engine
 
 
-THROUGH = {"claude": through_claude, "agy": through_agy, "codex": through_codex}
+THROUGH = {"claude": through_claude, "agy": through_agy, "codex": through_codex, "copilot": through_copilot}
 
 
 class ConnectorTests(unittest.TestCase):

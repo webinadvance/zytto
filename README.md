@@ -9,7 +9,7 @@
 
 ### Your AI doesn't need to know who John Smith is
 
-Zytto masks private data on your computer before Claude Code, Antigravity CLI and Codex CLI send it.<br>
+Zytto masks private data on your computer before Claude Code, Antigravity CLI, Codex CLI and GitHub Copilot CLI send it.<br>
 The AI works with placeholders. You see the real values.
 
 [![PyPI](https://img.shields.io/pypi/v/zytto?style=flat-square&labelColor=1b2240&color=22a5c4&label=pypi)](https://pypi.org/project/zytto/)
@@ -46,10 +46,13 @@ powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/web
 Put `zytto` in front of the command you already use:
 
 ```sh
-zytto claude   # or: zytto agy, zytto codex
+zytto claude   # or: zytto agy, zytto codex, zytto copilot
 ```
 
 Then work as usual. A menu asks which mode you want, and Zytto remembers it for each folder.
+
+> [!NOTE]
+> `zytto copilot` is experimental and works with your own model API key only. A Copilot subscription cannot go through Zytto: its address cannot be redirected, and GitHub's Responses models are gated to GitHub's internal sign-in.
 
 ## Which mode?
 

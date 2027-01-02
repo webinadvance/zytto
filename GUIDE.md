@@ -1,12 +1,12 @@
 # Usage and privacy guide
 
-Local pseudonymization for Claude Code, agy and Codex on Linux, macOS and Windows. A local proxy replaces sensitive text with stable placeholders before forwarding supported model requests. It restores values in replies and selected local tool arguments.
+Local pseudonymization for Claude Code, agy, Codex and Copilot on Linux, macOS and Windows. A local proxy replaces sensitive text with stable placeholders before forwarding supported model requests. It restores values in replies and selected local tool arguments. Copilot is experimental and works with your own model API key only.
 
 **Beta.** The CLI still uses a remote model. Detection can miss data or mask too much. Only requests routed through the proxy are checked. Start with synthetic data, especially after updating a client.
 
 ## Install
 
-Use Linux on x86_64 or aarch64, macOS 14 or newer on Apple silicon, or Windows on x64 or ARM64, with an authenticated Claude Code, agy or Codex CLI. The [README](README.md#install) has one install command for each system. It installs [uv](https://docs.astral.sh/uv/) if needed, then the program, then runs `zytto setup`.
+Use Linux on x86_64 or aarch64, macOS 14 or newer on Apple silicon, or Windows on x64 or ARM64, with an authenticated Claude Code, agy or Codex CLI, or a Copilot CLI with a model of your own (it works with your own model only, see [What changes in a session](#what-changes-in-a-session)). The [README](README.md#install) has one install command for each system. It installs [uv](https://docs.astral.sh/uv/) if needed, then the program, then runs `zytto setup`.
 
 Interactive review opens a window, so it needs a graphical session and does not work over SSH. Linux needs one of Kitty, Alacritty, foot or xterm, and less for the preview. macOS opens Terminal. Windows opens a console window. Inside WSL, follow the Linux steps.
 
@@ -160,7 +160,8 @@ The interface, login, commands and most options stay the same. Features that wou
 - agy works with a Google account or a [Gemini API key](https://antigravity.google/docs/cli/install). Google Cloud credentials (ADC) and custom gateways are refused.
 - Codex (experimental): apps, plugins, web search, image generation, Codex Cloud, remote sessions, the shared background server, telemetry, feedback, `--oss` and `--profile`. `notify` and hooks are off too, because these programs would get the real text and the key of the local proxy. MCP servers on your computer work. Settings that choose the provider, `mcp_servers` on the command line, and `shell_environment_policy`, cannot be changed with `-c`. Run `codex login`, `codex mcp` and `codex update` without `zytto`.
 - Codex 0.160 or newer works with a ChatGPT account or an OpenAI API key. Custom gateways are refused. Its newest models normally write one program for all their tools. Zytto asks for ordinary tools instead, because in such a program it could not tell which value goes where. If a model sends one anyway, it gets no real values.
-- All: starting another cloud assistant from inside the session. Claude blocks the common ones. agy and Codex are only told not to.
+- Copilot 1.0.100 or newer (experimental, tested on Windows with 1.0.129) works with a model of your own only. Set ZYTTO_COPILOT_UPSTREAM to its address and ZYTTO_COPILOT_MODEL_ID to the model name, and ZYTTO_COPILOT_API_KEY if it wants a key: a Copilot subscription cannot go through Zytto, its address cannot be redirected and GitHub's own models are gated to GitHub's sign-in. Zytto gives the CLI one provider of its own, a providers.json in the private session folder, so no GitHub token rides on a model request; tokens and telemetry variables are taken out of the session first. Refused too: remote and editor-driven sessions, sharing, plugins, MCP injection, LSP and permission escalators, because these would send data around the proxy. The CLI still starts a computer-use helper next to it, which the proxy does not route. Subagent requests arrive labeled x-interaction-type: conversation-subagent and are masked like every other request. Run `copilot login` and `copilot update` without zytto.
+- All: starting another cloud assistant from inside the session. Claude blocks the common ones. agy, Codex and Copilot are only told not to.
 
 Titles of open windows are hidden when computer use or `hyprctl` lists them, because a title can be a private page. What a window shows is only checked like any other text.
 

@@ -1,9 +1,10 @@
 """zytto claude [options] [claude arguments]
 zytto agy [options] [agy arguments]
 zytto codex [options] [codex arguments]
-For the options of the client itself: claude --help, agy --help, codex --help
+zytto copilot [options] [copilot arguments]
+For the options of the client itself: claude --help, agy --help, codex --help, copilot --help
 
-Runs one session of Claude Code, Antigravity CLI or Codex CLI through the local proxy. Private values are hidden by themselves. If Zytto is not sure, a window asks you.
+Runs one session of Claude Code, Antigravity CLI, Codex CLI or GitHub Copilot CLI through the local proxy. Private values are hidden by themselves. If Zytto is not sure, a window asks you.
 A menu at the start lets you choose the mode: Documents, with AI, or Code, with dictionaries.
   --no-review      never ask, only hide
   --zytto-strict   also mask dates, locations, institutions and partial names in prompts and documents;

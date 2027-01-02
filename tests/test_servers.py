@@ -123,7 +123,9 @@ class TypedTests(unittest.TestCase):
 
     def test_only_that_goes_to_an_allowed_server(self):
         notes = {"claude": f"<system-reminder>\nContents of CLAUDE.md:\nThe boss is {OTHER}\n</system-reminder>", "codex": f"# AGENTS.md instructions for /srv\n\n<INSTRUCTIONS>\nThe boss is {OTHER}\n</INSTRUCTIONS>",
-                 "agy": f"<ADDITIONAL_METADATA>{OTHER}</ADDITIONAL_METADATA>"}
+                 "agy": f"<ADDITIONAL_METADATA>{OTHER}</ADDITIONAL_METADATA>",
+                 # proved on the wire of 1.0.129: the CLI puts .github/copilot-instructions.md between <custom_instruction> tags (AGENTS.md not read).
+                 "copilot": f"<custom_instruction>\nThe boss is {OTHER}\n</custom_instruction>"}
         for client in adapters.names():
             e = engine("mail")
             sent = ask(client, e, notes[client], f"Find mail of {NAME} at Rossi Legno, elena.bz@postaprova.test, password: Blue-Harbor-42, IBAN IT60X0542811101000000123456", server="files", result=f"by {OTHER}")
